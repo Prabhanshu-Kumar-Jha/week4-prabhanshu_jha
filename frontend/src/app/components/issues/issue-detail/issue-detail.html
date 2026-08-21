@@ -1,0 +1,132 @@
+<div class="page">
+  @if (loading()) {
+    <app-loading label="Loading issue…" />
+  } @else if (loadError(); as message) {
+    <app-alert kind="error" [message]="message" />
+    <div class="row">
+      <a class="btn" [routerLink]="dashboardRoute">Back to dashboard</a>
+    </div>
+  } @else if (issue(); as current) {
+    <header class="page-head">
+      <div>
+        <p class="issue-key">ISS-{{ current.id }}</p>
+        <h1>{{ current.summary }}</h1>
+        <p>
+          In
+          <strong>{{ project()?.name ?? 'project #' + current.projectId }}</strong>
+          · created {{ current.createdAt | appDate: 'datetime' }}
+        </p>
+      </div>
+      <div class="row">
+        <a class="btn" [routerLink]="dashboardRoute">Back to dashboard</a>
+        <a class="btn btn-dark" [routerLink]="['/owner/issues', current.id, 'edit']">Edit issue</a>
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="requestDelete()"
+          [disabled]="deleting()"
+        >
+          Delete issue
+        </button>
+      </div>
+    </header>
+
+    <div class="detail-layout">
+      <section class="card card-pad stack" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Overview</h2>
+
+        <dl class="detail-grid">
+          <div>
+            <dt>Status</dt>
+            <dd>
+              <span class="badge" [class]="'badge badge-status-' + current.status.toLowerCase()">
+                {{ current.status | statusLabel }}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Priority</dt>
+            <dd>
+              <span
+                class="badge"
+                [class]="'badge badge-priority-' + current.priority.toLowerCase()"
+              >
+                <span class="badge-dot" aria-hidden="true"></span>
+                {{ current.priority | priorityLabel }}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Assignee</dt>
+            <dd>
+              @if (assignee(); as person) {
+                <span class="person">
+                  <app-avatar [src]="person.profileImage" [name]="person.name" [size]="26" />
+                  {{ person.name }}
+                </span>
+              } @else {
+                <span class="muted">Unassigned</span>
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Project</dt>
+            <dd>{{ project()?.name ?? '#' + current.projectId }}</dd>
+          </div>
+          <div>
+            <dt>Created</dt>
+            <dd>{{ current.createdAt | appDate: 'datetime' }}</dd>
+          </div>
+          <div>
+            <dt>Last updated</dt>
+            <dd>{{ current.updatedAt | appDate: 'datetime' }}</dd>
+          </div>
+        </dl>
+
+        <div>
+          <h3>Description</h3>
+          @if (current.description) {
+            <p class="description">{{ current.description }}</p>
+          } @else {
+            <p class="muted text-sm">No description was provided for this issue.</p>
+          }
+        </div>
+      </section>
+
+      <aside class="card card-pad stack" aria-labelledby="project-heading">
+        <h2 id="project-heading">Project details</h2>
+        @if (project(); as info) {
+          <dl class="detail-grid one-column">
+            <div>
+              <dt>Name</dt>
+              <dd>{{ info.name }}</dd>
+            </div>
+            <div>
+              <dt>Start date</dt>
+              <dd>{{ info.startDate | appDate }}</dd>
+            </div>
+            <div>
+              <dt>End date</dt>
+              <dd>{{ info.endDate | appDate }}</dd>
+            </div>
+          </dl>
+        } @else {
+          <p class="muted text-sm">Project details are unavailable right now.</p>
+        }
+      </aside>
+    </div>
+
+    <app-comments-section [issueId]="current.id" [canComment]="canComment()" />
+
+    @if (confirmingDelete()) {
+      <app-confirm-dialog
+        title="Delete this issue?"
+        message="The issue and its board card will be removed permanently. Comments attached to it will be left orphaned."
+        [detail]="'ISS-' + current.id + ' — ' + current.summary"
+        [busy]="deleting()"
+        (confirmed)="confirmDelete()"
+        (cancelled)="cancelDelete()"
+      />
+    }
+  }
+</div>

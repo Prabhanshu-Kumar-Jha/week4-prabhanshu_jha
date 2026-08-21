@@ -1,0 +1,146 @@
+<div class="page page-narrow">
+  <header class="page-head">
+    <div>
+      <h1>Create a project</h1>
+      <p>Projects group the issues your team will work through.</p>
+    </div>
+    <a class="btn" [routerLink]="dashboardRoute">Back to dashboard</a>
+  </header>
+
+  <section class="card card-pad">
+    @if (errorMessage(); as message) {
+      <app-alert
+        kind="error"
+        [message]="message"
+        [dismissible]="true"
+        (dismissed)="errorMessage.set(null)"
+      />
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="project-name"
+          >Project name <span class="required-mark" aria-hidden="true">*</span></label
+        >
+        <input
+          id="project-name"
+          class="input"
+          type="text"
+          formControlName="name"
+          [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched"
+          [attr.aria-invalid]="form.controls.name.invalid && form.controls.name.touched"
+          aria-describedby="project-name-hint"
+        />
+        <p id="project-name-hint" class="field-hint">
+          Must be unique across the workspace (max 150 characters).
+        </p>
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <p class="field-error">
+            {{
+              form.controls.name.hasError('required')
+                ? 'Project name is required.'
+                : 'Project name must be 150 characters or fewer.'
+            }}
+          </p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="project-owner">Project owner</label>
+        <input
+          id="project-owner"
+          class="input"
+          type="text"
+          [value]="owner()?.name ?? ''"
+          disabled
+          aria-describedby="project-owner-hint"
+        />
+        <p id="project-owner-hint" class="field-hint">
+          You are recorded as the owner. Only project owners can create projects.
+        </p>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="start-date"
+            >Start date <span class="required-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="start-date"
+            class="input"
+            type="date"
+            formControlName="startDate"
+            [min]="minimumStartDate"
+            [class.is-invalid]="form.controls.startDate.invalid && form.controls.startDate.touched"
+            [attr.aria-invalid]="form.controls.startDate.invalid && form.controls.startDate.touched"
+          />
+          @if (form.controls.startDate.invalid && form.controls.startDate.touched) {
+            <p class="field-error">
+              {{
+                form.controls.startDate.hasError('beforeToday')
+                  ? 'Start date cannot be earlier than today.'
+                  : 'Start date is required.'
+              }}
+            </p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="end-date"
+            >End date <span class="required-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="end-date"
+            class="input"
+            type="date"
+            formControlName="endDate"
+            [min]="form.controls.startDate.value || minimumStartDate"
+            [class.is-invalid]="
+              (form.controls.endDate.invalid || form.hasError('dateRange')) &&
+              form.controls.endDate.touched
+            "
+            [attr.aria-invalid]="
+              (form.controls.endDate.invalid || form.hasError('dateRange')) &&
+              form.controls.endDate.touched
+            "
+            [attr.aria-describedby]="form.hasError('dateRange') ? 'end-date-error' : null"
+          />
+          @if (form.controls.endDate.touched) {
+            @if (form.controls.endDate.hasError('required')) {
+              <p id="end-date-error" class="field-error">End date is required.</p>
+            } @else if (form.hasError('dateRange')) {
+              <p id="end-date-error" class="field-error">
+                End date cannot be earlier than the start date.
+              </p>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="project-description">Description</label>
+        <textarea
+          id="project-description"
+          class="textarea"
+          formControlName="description"
+          rows="4"
+          placeholder="What is this project delivering?"
+        ></textarea>
+        @if (form.controls.description.invalid && form.controls.description.touched) {
+          <p class="field-error">Description must be 1000 characters or fewer.</p>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
+          @if (submitting()) {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          {{ submitting() ? 'Creating…' : 'Create project' }}
+        </button>
+        <button type="button" class="btn" (click)="reset()" [disabled]="submitting()">Reset</button>
+        <a class="btn btn-ghost" [routerLink]="dashboardRoute">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>

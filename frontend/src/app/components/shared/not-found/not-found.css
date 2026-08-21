@@ -1,0 +1,27 @@
+.centre-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 24px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  max-width: 480px;
+  text-align: center;
+}
+
+.code {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-500);
+}
+
+.panel .btn {
+  margin-top: 6px;
+}

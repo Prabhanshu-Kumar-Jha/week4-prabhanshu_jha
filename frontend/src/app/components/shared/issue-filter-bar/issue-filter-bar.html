@@ -1,0 +1,68 @@
+<div class="filter-bar">
+  <div class="filter search">
+    <label for="filter-search">Search issues</label>
+    <input
+      id="filter-search"
+      class="input"
+      type="search"
+      autocomplete="off"
+      placeholder="Search summary or description"
+      [value]="criteria().search"
+      (input)="onSearch($any($event.target).value)"
+    />
+  </div>
+
+  @if (assignees().length > 0) {
+    <div class="filter">
+      <label for="filter-assignee">Assignee</label>
+      <select
+        id="filter-assignee"
+        class="select"
+        [value]="criteria().assigneeId === null ? '' : criteria().assigneeId"
+        (change)="onAssignee($any($event.target).value)"
+      >
+        <option value="">All assignees</option>
+        <option value="0">Unassigned</option>
+        @for (person of assignees(); track person.id) {
+          <option [value]="person.id">{{ person.name }}</option>
+        }
+      </select>
+    </div>
+  }
+
+  <div class="filter">
+    <label for="filter-priority">Priority</label>
+    <select
+      id="filter-priority"
+      class="select"
+      [value]="criteria().priority ?? ''"
+      (change)="onPriority($any($event.target).value)"
+    >
+      <option value="">All priorities</option>
+      @for (option of priorities; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="filter">
+    <label for="filter-status">Status</label>
+    <select
+      id="filter-status"
+      class="select"
+      [value]="criteria().status ?? ''"
+      (change)="onStatus($any($event.target).value)"
+    >
+      <option value="">All statuses</option>
+      @for (option of statuses; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </div>
+
+  <button type="button" class="btn btn-sm reset" (click)="reset()">Clear filters</button>
+
+  <p class="result-count" aria-live="polite">
+    Showing {{ resultCount() }} of {{ totalCount() }} {{ totalCount() === 1 ? 'issue' : 'issues' }}
+  </p>
+</div>

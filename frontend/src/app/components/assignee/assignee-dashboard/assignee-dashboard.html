@@ -1,0 +1,71 @@
+<div class="page">
+  <header class="page-head">
+    <div class="who">
+      @if (user(); as profile) {
+        <app-avatar [src]="profile.profileImage" [name]="profile.name" [size]="48" />
+        <div>
+          <h1>My issues</h1>
+          <p>{{ profile.name }} · {{ profile.email }}</p>
+        </div>
+      } @else {
+        <h1>My issues</h1>
+      }
+    </div>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Loading your issues…" />
+  } @else if (loadError(); as message) {
+    <app-alert kind="error" [message]="message" />
+    <div>
+      <button type="button" class="btn" (click)="load()">Try again</button>
+    </div>
+  } @else {
+    <section class="stats" aria-label="Your issue counts">
+      <div class="stat card">
+        <span class="stat-value">{{ stats().total }}</span>
+        <span class="stat-label">Assigned to you</span>
+      </div>
+      <div class="stat card">
+        <span class="stat-value">{{ stats().open }}</span>
+        <span class="stat-label">To do</span>
+      </div>
+      <div class="stat card">
+        <span class="stat-value">{{ stats().inProgress }}</span>
+        <span class="stat-label">In progress</span>
+      </div>
+      <div class="stat card">
+        <span class="stat-value">{{ stats().blocked }}</span>
+        <span class="stat-label">Blocked</span>
+      </div>
+      <div class="stat card">
+        <span class="stat-value">{{ stats().done }}</span>
+        <span class="stat-label">Resolved or closed</span>
+      </div>
+    </section>
+
+    <app-issue-filter-bar
+      [resultCount]="visibleViews().length"
+      [totalCount]="views().length"
+      (criteriaChange)="onCriteriaChange($event)"
+    />
+
+    @if (views().length === 0) {
+      <div class="card">
+        <app-empty-state
+          title="Nothing is assigned to you yet"
+          message="When a project owner assigns an issue to you it will appear on this board."
+        />
+      </div>
+    } @else if (visibleViews().length === 0 && filtersActive()) {
+      <div class="card">
+        <app-empty-state
+          title="No issues match these filters"
+          message="Try clearing the search box or widening the priority and status filters."
+        />
+      </div>
+    } @else {
+      <app-issue-board [views]="visibleViews()" [detailRoute]="detailRoute()" />
+    }
+  }
+</div>

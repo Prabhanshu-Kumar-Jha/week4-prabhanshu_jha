@@ -1,0 +1,16 @@
+/* Screen layout comes from the shared `.auth-*` primitives in src/styles.css. */
+
+.preview {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.preview img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}

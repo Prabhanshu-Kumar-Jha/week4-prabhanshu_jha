@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"console.log\\(require\\('./package-lock.json'\\).lockfileVersion\\)\")",
+      "Bash(npx ng *)",
+      "Bash(npm install *)",
+      "Bash(printf '/* Form styling comes from the shared `.field` / `.form-grid` primitives. */\\\\n')",
+      "Bash(printf '/* The root component only hosts the router outlet and the toast outlet. */\\\\n')",
+      "Bash(sed -i 's|<title>Frontend</title>|<title>Issue Tracking System</title>|' src/index.html)",
+      "PowerShell($paths = @\\('C:\\\\ProgramData\\\\MySQL\\\\MySQL Server 8.4\\\\Data','C:\\\\ProgramData\\\\MySQL\\\\MySQL Server 8.4\\\\my.ini','C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.4\\\\bin\\\\mysqld.exe'\\); foreach \\($p in $paths\\) { \"{0} -> {1}\" -f $p, \\(Test-Path $p\\) }; Write-Output \"--- env\"; \"MYSQL_USER=$env:MYSQL_USER\"; \"MYSQL_PASSWORD set: $\\([bool]$env:MYSQL_PASSWORD\\)\"; \"JWT_SECRET set: $\\([bool]$env:JWT_SECRET\\)\")",
+      "Bash(timeout 900 mvn -q -DskipTests -pl eureka-service,api-gateway -am install)",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(netstat -ano)",
+      "Bash(npx prettier *)",
+      "Read(//c/tmp/**)",
+      "Bash(curl -s -o - -w \"\\\\nHTTP %{http_code}\\\\n\" http://localhost:8085/api/issues)",
+      "Bash(curl -s -o - -w \"\\\\nHTTP %{http_code}\\\\n\" -H \"Authorization: Bearer not.a.jwt\" http://localhost:8085/api/projects)",
+      "Bash(curl -s -o - -w \"\\\\nHTTP %{http_code}\\\\n\" -X POST -H \"Content-Type: application/json\" -d '{\"email\":\"a@b.c\",\"password\":\"secret123\"}' http://localhost:8085/api/users/login)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" -X POST -H \"Content-Type: application/json\" -d '{\"email\":\"owner@deloitte.local\",\"password\":\"secret123\"}' http://localhost:8085/api/users/login)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4200/)",
+      "Bash(curl -s -i -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' -d '{\"instance\":{\"instanceId\":\"localhost:test:9999\",\"hostName\":\"localhost\",\"app\":\"TEST-SERVICE\",\"ipAddr\":\"127.0.0.1\",\"status\":\"UP\",\"port\":{\"$\":9999,\"@enabled\":\"true\"},\"dataCenterInfo\":{\"@class\":\"com.netflix.appinfo.InstanceInfo$DataCenterInfo\",\"name\":\"MyOwn\"},\"vipAddress\":\"TEST-SERVICE\",\"secureVipAddress\":\"TEST-SERVICE\"}}' http://localhost:8761/eureka/apps/TEST-SERVICE)",
+      "Bash(curl -s -i -X POST -H 'Content-Type: application/xml' -d '<instance><instanceId>localhost:test:9999</instanceId><hostName>localhost</hostName><app>TEST-SERVICE</app><ipAddr>127.0.0.1</ipAddr><status>UP</status><port enabled=\"true\">9999</port><securePort enabled=\"false\">443</securePort><dataCenterInfo class=\"com.netflix.appinfo.InstanceInfo$DataCenterInfo\"><name>MyOwn</name></dataCenterInfo><vipAddress>TEST-SERVICE</vipAddress><secureVipAddress>TEST-SERVICE</secureVipAddress><leaseInfo><renewalIntervalInSecs>10</renewalIntervalInSecs><durationInSecs>30</durationInSecs></leaseInfo></instance>' http://localhost:8761/eureka/apps/TEST-SERVICE)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" -X POST -H \"Content-Type: application/json\" -d '{\"email\":\"owner@deloitte.local\",\"password\":\"secret123\"}' http://localhost:4200/api/users/login)",
+      "Bash(node verify.mjs)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:4200/)"
+    ]
+  }
+}

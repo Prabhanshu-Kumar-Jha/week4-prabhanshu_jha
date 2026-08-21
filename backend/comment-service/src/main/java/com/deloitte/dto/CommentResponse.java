@@ -1,0 +1,1 @@
+package com.deloitte.dto;import lombok.*;import java.time.*;@Getter @Setter @Builder @NoArgsConstructor @AllArgsConstructor public class CommentResponse{private Long id;private Long issueId;private Long authorId;private String body;private LocalDateTime createdAt;private LocalDateTime updatedAt;}

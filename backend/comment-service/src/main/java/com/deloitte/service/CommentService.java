@@ -1,0 +1,1 @@
+package com.deloitte.service;import com.deloitte.dto.*;import java.util.*;public interface CommentService{CommentResponse create(CommentRequest r);List<CommentResponse>all();CommentResponse get(Long id);CommentResponse update(Long id,CommentRequest r);void delete(Long id);List<CommentResponse>byIssue(Long id);List<CommentResponse>mine(Long userId);}

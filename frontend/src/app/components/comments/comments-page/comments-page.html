@@ -1,0 +1,148 @@
+<div class="page">
+  <header class="page-head">
+    <div>
+      <h1>Comments</h1>
+      <p>Discussion across issues assigned to you and projects you own.</p>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Loading comments…" />
+  } @else if (loadError(); as message) {
+    <app-alert kind="error" [message]="message" />
+    <button type="button" class="btn" (click)="load()">Try again</button>
+  } @else {
+    <section class="comment-tools card card-pad">
+      <div class="field search-field">
+        <label for="comment-search">Search</label>
+        <input
+          id="comment-search"
+          class="input"
+          type="search"
+          placeholder="Comment, issue, project or author"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="comment-scope">Comments</label>
+        <select
+          id="comment-scope"
+          class="select"
+          [value]="scope()"
+          (change)="scope.set($any($event.target).value)"
+        >
+          <option value="ALL">All relevant comments</option>
+          <option value="MINE">Written by me</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comment-project">Project</label>
+        <select
+          id="comment-project"
+          class="select"
+          [value]="selectedProject()"
+          (change)="changeProject($any($event.target).value)"
+        >
+          <option value="">All projects</option>
+          @for (project of projectOptions(); track project.id) {
+            <option [value]="project.id">{{ project.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comment-issue">Issue</label>
+        <select
+          id="comment-issue"
+          class="select"
+          [value]="selectedIssue()"
+          (change)="selectedIssue.set($any($event.target).value)"
+        >
+          <option value="">All issues</option>
+          @for (issue of issueOptions(); track issue.id) {
+            <option [value]="issue.id">ISS-{{ issue.id }} · {{ issue.summary }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comment-author">Author</label>
+        <select
+          id="comment-author"
+          class="select"
+          [value]="selectedAuthor()"
+          (change)="selectedAuthor.set($any($event.target).value)"
+        >
+          <option value="">All authors</option>
+          @for (author of authorOptions(); track author.id) {
+            <option [value]="author.id">{{ author.name }} ({{ author.username }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comment-sort">Order</label>
+        <select
+          id="comment-sort"
+          class="select"
+          [value]="sort()"
+          (change)="sort.set($any($event.target).value)"
+        >
+          <option value="NEWEST">Newest first</option>
+          <option value="OLDEST">Oldest first</option>
+        </select>
+      </div>
+
+      <div class="filter-summary">
+        <span class="muted">Showing {{ visibleRows().length }} of {{ total() }}</span>
+        @if (filtersActive()) {
+          <button type="button" class="btn btn-ghost" (click)="clearFilters()">
+            Clear filters
+          </button>
+        }
+      </div>
+    </section>
+
+    @if (total() === 0) {
+      <div class="card">
+        <app-empty-state
+          title="No relevant comments yet"
+          message="Comments on your assigned issues or projects you own will appear here."
+        />
+      </div>
+    } @else if (visibleRows().length === 0) {
+      <div class="card">
+        <app-empty-state
+          title="No matching comments"
+          message="Try changing or clearing the selected filters."
+        />
+      </div>
+    } @else {
+      <section class="comment-list" aria-label="Relevant comments">
+        @for (row of visibleRows(); track row.comment.id) {
+          <article class="comment-card card">
+            <div class="comment-meta">
+              <strong>{{ row.author?.name ?? 'User #' + row.comment.authorId }}</strong>
+              <span>{{ row.comment.createdAt | appDate: 'datetime' }}</span>
+            </div>
+            <p class="comment-body">{{ row.comment.body }}</p>
+            <div class="comment-context">
+              <span>
+                ISS-{{ row.comment.issueId }} · {{ row.issue?.summary ?? 'Issue' }}
+                @if (row.project) {
+                  · {{ row.project.name }}
+                }
+              </span>
+              <a class="btn btn-ghost" [routerLink]="[issueRoute(), row.comment.issueId]"
+                >Open issue</a
+              >
+            </div>
+          </article>
+        }
+      </section>
+    }
+  }
+</div>

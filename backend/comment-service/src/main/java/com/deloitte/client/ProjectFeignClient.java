@@ -1,0 +1,1 @@
+package com.deloitte.client;import com.deloitte.dto.ProjectReference;import org.springframework.cloud.openfeign.FeignClient;import org.springframework.web.bind.annotation.*;@FeignClient(name="project-service")public interface ProjectFeignClient{@GetMapping("/api/projects/{id}")ProjectReference byId(@PathVariable Long id);}

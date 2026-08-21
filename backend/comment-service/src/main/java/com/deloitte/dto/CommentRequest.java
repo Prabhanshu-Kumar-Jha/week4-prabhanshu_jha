@@ -1,0 +1,1 @@
+package com.deloitte.dto;import jakarta.validation.constraints.*;import lombok.*;@Getter @Setter @NoArgsConstructor @AllArgsConstructor public class CommentRequest{@NotNull private Long issueId;@NotNull private Long authorId;@NotBlank @Size(max=2000) private String body;}

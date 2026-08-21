@@ -1,0 +1,17 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="shell" [class.drawer-open]="drawerOpen()">
+  <app-sidebar [drawerOpen]="drawerOpen()" (closeRequested)="closeDrawer()" />
+
+  @if (drawerOpen()) {
+    <div class="scrim" (click)="closeDrawer()" aria-hidden="true"></div>
+  }
+
+  <div class="shell-main">
+    <app-header [drawerOpen]="drawerOpen()" (menuToggled)="toggleDrawer()" />
+
+    <main id="main-content" class="shell-content" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>

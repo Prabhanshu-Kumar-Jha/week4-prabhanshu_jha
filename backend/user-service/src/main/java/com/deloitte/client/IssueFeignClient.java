@@ -1,0 +1,2 @@
+package com.deloitte.client; import com.deloitte.dto.IssueSummaryResponse; import org.springframework.cloud.openfeign.FeignClient; import org.springframework.web.bind.annotation.*; import java.util.List;
+@FeignClient(name="issue-service") public interface IssueFeignClient { @GetMapping("/api/issues/assignee/{id}") List<IssueSummaryResponse> byAssignee(@PathVariable Long id); @GetMapping("/api/issues/assignee/username/{username}") List<IssueSummaryResponse> byUsername(@PathVariable String username); }

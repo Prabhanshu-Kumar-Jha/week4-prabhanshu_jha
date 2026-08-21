@@ -1,0 +1,32 @@
+<a class="issue-card" [routerLink]="[detailRoute(), view().issue.id]">
+  <span class="top">
+    <span class="issue-key">ISS-{{ view().issue.id }}</span>
+    <span class="badge" [class]="'badge badge-priority-' + view().issue.priority.toLowerCase()">
+      <span class="badge-dot" aria-hidden="true"></span>
+      {{ view().issue.priority | priorityLabel }}
+    </span>
+  </span>
+
+  <span class="summary">{{ view().issue.summary }}</span>
+
+  @if (view().issue.description) {
+    <span class="description">{{ view().issue.description }}</span>
+  }
+
+  <span class="meta">
+    <span class="badge" [class]="'badge badge-status-' + view().issue.status.toLowerCase()">
+      {{ view().issue.status | statusLabel }}
+    </span>
+    <span class="updated">Updated {{ view().issue.updatedAt | appDate }}</span>
+  </span>
+
+  <span class="assignee">
+    @if (view().assignee; as assignee) {
+      <app-avatar [src]="assignee.profileImage" [name]="assignee.name" [size]="24" />
+      <span class="assignee-name">{{ assignee.name }}</span>
+    } @else {
+      <app-avatar [name]="''" [size]="24" />
+      <span class="assignee-name muted">Unassigned</span>
+    }
+  </span>
+</a>

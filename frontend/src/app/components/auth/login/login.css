@@ -1,0 +1,6 @@
+/* Layout for this screen lives in the shared `.auth-*` primitives in
+   src/styles.css, which login and signup both use. */
+
+form {
+  margin-top: 4px;
+}

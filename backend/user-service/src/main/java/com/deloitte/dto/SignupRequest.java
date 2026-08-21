@@ -1,0 +1,2 @@
+package com.deloitte.dto; import com.deloitte.entity.Role; import jakarta.validation.constraints.*; import lombok.*;
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor public class SignupRequest { @NotBlank private String name; @NotBlank private String username; @Email @NotBlank private String email; @Size(min=8) private String password; private String profileImage; @NotNull private Role role; }

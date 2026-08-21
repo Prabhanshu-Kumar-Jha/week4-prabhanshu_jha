@@ -1,0 +1,29 @@
+<header class="header">
+  <button
+    type="button"
+    class="menu-button"
+    (click)="menuToggled.emit()"
+    [attr.aria-expanded]="drawerOpen()"
+    aria-controls="primary-navigation"
+    aria-label="Toggle navigation menu"
+  >
+    <span aria-hidden="true">☰</span>
+  </button>
+
+  <div class="titles">
+    <h1 class="app-title">Issue Tracking System</h1>
+    <p class="workspace">{{ workspaceLabel() }}</p>
+  </div>
+
+  @if (user(); as profile) {
+    <div class="identity">
+      <div class="identity-text">
+        <span class="identity-name">{{ profile.name }}</span>
+        <span class="identity-email">{{ profile.email }}</span>
+      </div>
+      <span class="badge badge-role">{{ profile.role | roleLabel }}</span>
+      <app-avatar [src]="profile.profileImage" [name]="profile.name" [size]="36" />
+      <button type="button" class="btn btn-sm" (click)="logout()">Log out</button>
+    </div>
+  }
+</header>

@@ -1,0 +1,1 @@
+package com.deloitte.client;import com.deloitte.dto.UserReference;import org.springframework.cloud.openfeign.FeignClient;import org.springframework.web.bind.annotation.*;@FeignClient(name="user-service")public interface UserFeignClient{@GetMapping("/api/users/{id}")UserReference byId(@PathVariable Long id);}

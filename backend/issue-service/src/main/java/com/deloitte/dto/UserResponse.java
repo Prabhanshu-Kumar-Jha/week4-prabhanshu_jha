@@ -1,0 +1,1 @@
+package com.deloitte.dto;import lombok.*;@Getter @Setter @NoArgsConstructor @AllArgsConstructor public class UserResponse{private Long id;private String name;private String username;private String email;private String profileImage;private String role;}

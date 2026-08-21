@@ -1,0 +1,1 @@
+package com.deloitte.dto; import lombok.*; @Getter @Setter @NoArgsConstructor @AllArgsConstructor public class IssueSummaryResponse { private Long id; private String summary; private Long projectId; private Long assigneeId; private String priority; private String status; }

@@ -1,0 +1,149 @@
+<div class="page page-narrow">
+  <header class="page-head">
+    <div>
+      <h1>Edit issue</h1>
+      @if (issue(); as current) {
+        <p>ISS-{{ current.id }} · last updated {{ current.updatedAt | appDate: 'datetime' }}</p>
+      }
+    </div>
+    <div class="row">
+      @if (issue(); as current) {
+        <a class="btn" [routerLink]="['/owner/issues', current.id]">Back to issue</a>
+      }
+      <a class="btn btn-ghost" [routerLink]="dashboardRoute">Dashboard</a>
+    </div>
+  </header>
+
+  <section class="card card-pad">
+    @if (loading()) {
+      <app-loading label="Loading issue…" />
+    } @else if (loadError(); as message) {
+      <app-alert kind="error" [message]="message" />
+      <a class="btn" [routerLink]="dashboardRoute">Back to dashboard</a>
+    } @else {
+      @if (errorMessage(); as message) {
+        <app-alert
+          kind="error"
+          [message]="message"
+          [dismissible]="true"
+          (dismissed)="errorMessage.set(null)"
+        />
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="edit-summary"
+            >Summary <span class="required-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="edit-summary"
+            class="input"
+            type="text"
+            formControlName="summary"
+            [class.is-invalid]="form.controls.summary.invalid && form.controls.summary.touched"
+            [attr.aria-invalid]="form.controls.summary.invalid && form.controls.summary.touched"
+            [attr.aria-describedby]="
+              form.controls.summary.invalid && form.controls.summary.touched
+                ? 'edit-summary-error'
+                : null
+            "
+          />
+          @if (form.controls.summary.invalid && form.controls.summary.touched) {
+            <p id="edit-summary-error" class="field-error">
+              {{
+                form.controls.summary.hasError('required')
+                  ? 'Summary is required.'
+                  : 'Summary must be 200 characters or fewer.'
+              }}
+            </p>
+          }
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="edit-project"
+              >Project <span class="required-mark" aria-hidden="true">*</span></label
+            >
+            <select id="edit-project" class="select" formControlName="projectId">
+              @for (project of projectOptions(); track project.id) {
+                <option [value]="project.id">{{ project.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="edit-assignee">Assignee</label>
+            <select id="edit-assignee" class="select" formControlName="assigneeId">
+              <option value="">Unassigned — return to assignment queue</option>
+              @for (person of assignees(); track person.id) {
+                <option [value]="person.id">
+                  {{ person.name }} ({{ person.username }}) · {{ person.role | roleLabel }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="edit-priority"
+              >Priority <span class="required-mark" aria-hidden="true">*</span></label
+            >
+            <select id="edit-priority" class="select" formControlName="priority">
+              @for (option of priorities; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="edit-status"
+              >Status <span class="required-mark" aria-hidden="true">*</span></label
+            >
+            <select id="edit-status" class="select" formControlName="status">
+              @for (option of statuses; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edit-description">Description</label>
+          <textarea
+            id="edit-description"
+            class="textarea"
+            formControlName="description"
+            rows="6"
+          ></textarea>
+          @if (form.controls.description.invalid && form.controls.description.touched) {
+            <p class="field-error">Description must be 2000 characters or fewer.</p>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="form.invalid || saving() || !dirtyFromServer()"
+          >
+            @if (saving()) {
+              <span class="spinner" aria-hidden="true"></span>
+            }
+            {{ saving() ? 'Saving…' : 'Save changes' }}
+          </button>
+          <button
+            type="button"
+            class="btn"
+            (click)="resetToServerValues()"
+            [disabled]="saving() || !dirtyFromServer()"
+          >
+            Reset changes
+          </button>
+        </div>
+
+        @if (!dirtyFromServer()) {
+          <p class="field-hint" aria-live="polite">Make a change to enable saving.</p>
+        }
+      </form>
+    }
+  </section>
+</div>

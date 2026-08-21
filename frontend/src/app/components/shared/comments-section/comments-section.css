@@ -1,0 +1,63 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.comment {
+  display: flex;
+  gap: 12px;
+}
+
+.comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.author {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.stamp {
+  font-size: 0.78rem;
+  color: var(--ink-400);
+}
+
+.comment-text {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--ink-700);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-actions {
+  margin-top: 4px;
+}
+
+.comment-actions .danger {
+  color: var(--danger-600);
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.composer {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}

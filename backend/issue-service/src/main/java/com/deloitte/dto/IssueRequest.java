@@ -1,0 +1,1 @@
+package com.deloitte.dto;import com.deloitte.entity.*;import jakarta.validation.constraints.*;import lombok.*;@Getter @Setter @NoArgsConstructor @AllArgsConstructor public class IssueRequest{@NotBlank private String summary;private String description;@NotNull private Long projectId;private Long assigneeId;@NotNull private IssuePriority priority;private IssueStatus status;}

@@ -1,0 +1,142 @@
+<div class="page">
+  @if (loading()) {
+    <app-loading label="Loading your workspace…" />
+  } @else if (loadError(); as message) {
+    <app-alert kind="error" [message]="message" />
+    <div>
+      <button type="button" class="btn" (click)="loadWorkspace()">Try again</button>
+    </div>
+  } @else if (projects().length === 0) {
+    <app-no-projects />
+  } @else {
+    <header class="page-head">
+      <div>
+        <h1>Project board</h1>
+        <p>Signed in as {{ owner()?.name }} — everything you own, in one place.</p>
+      </div>
+      <div class="row">
+        <a class="btn" routerLink="/owner/projects/new">New project</a>
+        <a class="btn btn-primary" routerLink="/owner/issues/new">New issue</a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Workspace statistics">
+      <div class="stat card">
+        <span class="stat-value">{{ stats().projects }}</span>
+        <span class="stat-label">Projects created</span>
+      </div>
+      <div class="stat card">
+        <span class="stat-value">{{ stats().issuesOwned }}</span>
+        <span class="stat-label">Issues across your projects</span>
+      </div>
+      <div class="stat card">
+        <span class="stat-value">{{ stats().inProject }}</span>
+        <span class="stat-label">Issues in this project</span>
+      </div>
+      <div class="stat card">
+        <span class="stat-value">{{ stats().open }}</span>
+        <span class="stat-label">Still to do</span>
+      </div>
+      <button type="button" class="stat card stat-action" (click)="showAssignmentQueue()">
+        <span class="stat-value">{{ stats().unassigned }}</span>
+        <span class="stat-label">Unassigned in this project</span>
+        <span class="stat-link">Review all projects →</span>
+      </button>
+    </section>
+
+    <section class="card project-panel" aria-labelledby="project-heading">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Workspace view</span>
+          <h2 id="project-heading">{{ assignmentQueueOpen() ? 'Assignment queue' : 'Project' }}</h2>
+        </div>
+        @if (assignmentQueueOpen()) {
+          <button type="button" class="btn" (click)="showProjectBoard()">Back to project board</button>
+        }
+        @if (!assignmentQueueOpen()) {
+          <div class="field project-picker">
+            <label for="project-select">Switch project</label>
+            <select
+              id="project-select"
+              class="select"
+              [value]="selectedProjectId()"
+              (change)="onProjectChange($any($event.target).value)"
+            >
+              @for (project of projects(); track project.id) {
+                <option [value]="project.id">{{ project.name }}</option>
+              }
+            </select>
+          </div>
+        }
+      </div>
+
+      @if (assignmentQueueOpen()) {
+        <div class="card-pad queue-intro">
+          <div>
+            <strong>Unassigned across all your projects</strong>
+            <p>These issues have no owner yet. Open one to assign it before it becomes blocked work.</p>
+          </div>
+          <span class="queue-count">{{ views().length }}</span>
+        </div>
+      } @else if (selectedProject(); as project) {
+        <div class="card-pad">
+          <dl class="detail-grid">
+            <div>
+              <dt>Project name</dt>
+              <dd>{{ project.name }}</dd>
+            </div>
+            <div>
+              <dt>Owner</dt>
+              <dd>{{ owner()?.name ?? 'You' }}</dd>
+            </div>
+            <div>
+              <dt>Start date</dt>
+              <dd>{{ project.startDate | appDate }}</dd>
+            </div>
+            <div>
+              <dt>End date</dt>
+              <dd>{{ project.endDate | appDate }}</dd>
+            </div>
+          </dl>
+          @if (project.description) {
+            <p class="project-description">{{ project.description }}</p>
+          }
+        </div>
+      }
+    </section>
+
+    <app-issue-filter-bar
+      [assignees]="assignmentQueueOpen() ? [] : assignees()"
+      [resultCount]="visibleViews().length"
+      [totalCount]="views().length"
+      (criteriaChange)="onCriteriaChange($event)"
+    />
+
+    @if (!assignmentQueueOpen() && issuesLoading()) {
+      <app-loading label="Loading issues…" />
+    } @else if (issuesError(); as message) {
+      <app-alert kind="error" [message]="message" />
+      <div>
+        <button type="button" class="btn" (click)="reloadIssues()">Try again</button>
+      </div>
+    } @else if (views().length === 0) {
+      <div class="card">
+        <app-empty-state
+          [title]="assignmentQueueOpen() ? 'Assignment queue is clear' : 'No issues in this project yet'"
+          [message]="assignmentQueueOpen() ? 'Every issue across your projects currently has an assignee.' : 'Create the first issue to start tracking work on this project.'"
+        >
+          <a class="btn btn-primary" routerLink="/owner/issues/new">Create issue</a>
+        </app-empty-state>
+      </div>
+    } @else if (visibleViews().length === 0 && filtersActive()) {
+      <div class="card">
+        <app-empty-state
+          title="No issues match these filters"
+          message="Try clearing the search box or widening the assignee, priority and status filters."
+        />
+      </div>
+    } @else {
+      <app-issue-board [views]="visibleViews()" detailRoute="/owner/issues" />
+    }
+  }
+</div>

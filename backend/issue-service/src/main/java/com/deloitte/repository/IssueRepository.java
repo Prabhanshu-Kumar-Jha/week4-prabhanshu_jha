@@ -1,0 +1,1 @@
+package com.deloitte.repository;import com.deloitte.entity.Issue;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface IssueRepository extends JpaRepository<Issue,Long>{List<Issue> findByProjectId(Long id);List<Issue> findByProjectIdIn(Collection<Long> ids);List<Issue> findByAssigneeId(Long id);}

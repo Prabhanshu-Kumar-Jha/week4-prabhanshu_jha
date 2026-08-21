@@ -1,0 +1,29 @@
+<div class="board" role="list">
+  @for (column of columns(); track column.status) {
+    <section
+      class="column"
+      role="listitem"
+      [attr.aria-label]="column.label + ': ' + column.items.length + ' issues'"
+    >
+      <header class="column-head">
+        <span class="column-title">
+          <span
+            class="marker"
+            [class]="'marker marker-' + column.status.toLowerCase()"
+            aria-hidden="true"
+          ></span>
+          {{ column.label }}
+        </span>
+        <span class="count">{{ column.items.length }}</span>
+      </header>
+
+      <div class="column-body">
+        @for (view of column.items; track view.issue.id) {
+          <app-issue-card [view]="view" [detailRoute]="detailRoute()" />
+        } @empty {
+          <p class="column-empty">No issues</p>
+        }
+      </div>
+    </section>
+  }
+</div>

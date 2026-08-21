@@ -1,0 +1,5 @@
+/* Form styling comes from the shared `.field` / `.form-grid` primitives. */
+
+input:disabled {
+  font-weight: 600;
+}

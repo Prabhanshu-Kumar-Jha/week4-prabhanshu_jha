@@ -1,0 +1,118 @@
+<div class="page">
+  @if (loading()) {
+    <app-loading label="Loading issue…" />
+  } @else if (loadError(); as message) {
+    <app-alert kind="error" [message]="message" />
+    <div>
+      <a class="btn" [routerLink]="dashboardRoute">Back to my issues</a>
+    </div>
+  } @else if (issue(); as current) {
+    <header class="page-head">
+      <div>
+        <p class="issue-key">ISS-{{ current.id }}</p>
+        <h1>{{ current.summary }}</h1>
+        <p>
+          In <strong>{{ project()?.name ?? 'project #' + current.projectId }}</strong> · created
+          {{ current.createdAt | appDate: 'datetime' }}
+        </p>
+      </div>
+      <a class="btn" [routerLink]="dashboardRoute">Back to my issues</a>
+    </header>
+
+    <div class="detail-layout">
+      <section class="card card-pad stack" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Overview</h2>
+
+        <dl class="detail-grid">
+          <div>
+            <dt>Status</dt>
+            <dd>
+              <span class="badge" [class]="'badge badge-status-' + current.status.toLowerCase()">
+                {{ current.status | statusLabel }}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Priority</dt>
+            <dd>
+              <span
+                class="badge"
+                [class]="'badge badge-priority-' + current.priority.toLowerCase()"
+              >
+                <span class="badge-dot" aria-hidden="true"></span>
+                {{ current.priority | priorityLabel }}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Project</dt>
+            <dd>{{ project()?.name ?? '#' + current.projectId }}</dd>
+          </div>
+          <div>
+            <dt>Last updated</dt>
+            <dd>{{ current.updatedAt | appDate: 'datetime' }}</dd>
+          </div>
+        </dl>
+
+        <div>
+          <h3>Description</h3>
+          @if (current.description) {
+            <p class="description">{{ current.description }}</p>
+          } @else {
+            <p class="muted text-sm">No description was provided for this issue.</p>
+          }
+        </div>
+      </section>
+
+      <aside class="card card-pad stack" aria-labelledby="status-heading">
+        <h2 id="status-heading">Update status</h2>
+
+        @if (saveError(); as message) {
+          <app-alert
+            kind="error"
+            [message]="message"
+            [dismissible]="true"
+            (dismissed)="saveError.set(null)"
+          />
+        }
+
+        <div class="field">
+          <label for="status-select">Move this issue to</label>
+          <select
+            id="status-select"
+            class="select"
+            [value]="draftStatus()"
+            [disabled]="saving()"
+            (change)="onStatusSelected($any($event.target).value)"
+          >
+            @for (option of statuses; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!statusChanged() || saving()"
+          (click)="saveStatus()"
+        >
+          @if (saving()) {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          {{ saving() ? 'Saving…' : 'Save status' }}
+        </button>
+
+        <p class="field-hint" aria-live="polite">
+          @if (statusChanged()) {
+            Unsaved change — currently {{ current.status | statusLabel }}.
+          } @else {
+            Choose a different status to enable saving.
+          }
+        </p>
+      </aside>
+    </div>
+
+    <app-comments-section [issueId]="current.id" [canComment]="canComment()" />
+  }
+</div>

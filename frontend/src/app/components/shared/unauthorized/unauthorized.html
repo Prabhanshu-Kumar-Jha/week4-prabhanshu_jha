@@ -1,0 +1,12 @@
+<div class="centre-page">
+  <section class="card card-pad panel">
+    <p class="code">403</p>
+    <h1>That area is not open to your role</h1>
+    <p class="muted">
+      You are signed in as <strong>{{ roleName() }}</strong
+      >, and this screen belongs to the other role. The API gateway enforces the same rule, so
+      nothing was requested on your behalf.
+    </p>
+    <a class="btn btn-primary" [routerLink]="homeRoute()">Go to my dashboard</a>
+  </section>
+</div>

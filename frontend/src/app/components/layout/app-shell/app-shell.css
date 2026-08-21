@@ -1,0 +1,47 @@
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 12px;
+  z-index: 90;
+  padding: 10px 14px;
+  color: var(--on-accent);
+  background: var(--accent-500);
+  border-radius: var(--radius);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.shell-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-inline-start: var(--sidebar-width);
+}
+
+.shell-content {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgb(16 18 22 / 45%);
+}
+
+@media (max-width: 1024px) {
+  .shell-main {
+    margin-inline-start: 0;
+  }
+}

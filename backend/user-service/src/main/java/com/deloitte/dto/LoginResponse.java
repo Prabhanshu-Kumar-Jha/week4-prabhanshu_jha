@@ -1,0 +1,1 @@
+package com.deloitte.dto; import com.deloitte.entity.Role; import lombok.*; @Getter @AllArgsConstructor public class LoginResponse { private final String token; private final String tokenType="Bearer"; private final Long userId; private final Role role; }

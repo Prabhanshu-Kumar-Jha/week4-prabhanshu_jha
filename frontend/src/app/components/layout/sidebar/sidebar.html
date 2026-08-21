@@ -1,0 +1,45 @@
+<aside id="primary-navigation" class="sidebar" [class.open]="drawerOpen()" aria-label="Primary">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">IT</span>
+    <span class="brand-text">
+      <span class="brand-name">Issue Tracker</span>
+      <span class="brand-sub">Deloitte ITS</span>
+    </span>
+    <button
+      type="button"
+      class="drawer-close"
+      (click)="closeRequested.emit()"
+      aria-label="Close navigation"
+    >
+      &times;
+    </button>
+  </div>
+
+  @if (user(); as profile) {
+    <div class="profile">
+      <app-avatar [src]="profile.profileImage" [name]="profile.name" [size]="42" />
+      <div class="profile-text">
+        <span class="profile-name">{{ profile.name }}</span>
+        <span class="profile-email" [title]="profile.email">{{ profile.email }}</span>
+      </div>
+    </div>
+    <span class="badge badge-role role-chip">{{ profile.role | roleLabel }}</span>
+  }
+
+  <nav class="nav" aria-label="Sections">
+    <ul>
+      @for (link of links(); track link.route) {
+        <li>
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.exact }"
+            >{{ link.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <button type="button" class="logout" (click)="logout()">Log out</button>
+</aside>

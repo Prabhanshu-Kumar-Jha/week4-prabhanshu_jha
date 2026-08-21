@@ -1,0 +1,86 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: var(--header-height);
+  padding: 10px 24px;
+  background: rgb(255 255 255 / 82%);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-button {
+  display: none;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 1.15rem;
+  color: var(--ink-700);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.titles {
+  min-width: 0;
+}
+
+.app-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace {
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+.identity {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.identity-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.identity-name {
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.identity-email {
+  font-size: 0.76rem;
+  color: var(--ink-500);
+}
+
+@media (max-width: 1024px) {
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .header {
+    padding: 10px 16px;
+  }
+
+  .identity-text,
+  .identity .badge,
+  .workspace {
+    display: none;
+  }
+}

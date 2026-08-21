@@ -1,0 +1,153 @@
+<section class="card comments" aria-labelledby="comments-heading">
+  <header class="card-header">
+    <h2 id="comments-heading">Comments</h2>
+    <span class="muted text-sm">{{ comments().length }} total</span>
+  </header>
+
+  <div class="card-pad stack">
+    @if (loading()) {
+      <app-loading label="Loading comments…" />
+    } @else if (loadError(); as message) {
+      <app-alert kind="error" [message]="message" />
+      <div>
+        <button type="button" class="btn btn-sm" (click)="load()">Try again</button>
+      </div>
+    } @else {
+      @if (comments().length === 0) {
+        <app-empty-state
+          title="No comments yet"
+          message="Discussion on this issue will appear here."
+        />
+      } @else {
+        <ol class="timeline">
+          @for (view of comments(); track view.comment.id) {
+            <li class="comment">
+              <app-avatar
+                [src]="view.author?.profileImage"
+                [name]="view.author?.name ?? '?'"
+                [size]="34"
+              />
+
+              <div class="comment-body">
+                <p class="comment-head">
+                  <span class="author">{{
+                    view.author?.name ?? 'User #' + view.comment.authorId
+                  }}</span>
+                  @if (view.author) {
+                    <span class="badge badge-role">{{ view.author.role | roleLabel }}</span>
+                  }
+                  <span class="stamp">{{ view.comment.createdAt | appDate: 'datetime' }}</span>
+                  @if (view.comment.updatedAt !== view.comment.createdAt) {
+                    <span class="stamp"
+                      >· edited {{ view.comment.updatedAt | appDate: 'datetime' }}</span
+                    >
+                  }
+                </p>
+
+                @if (editingId() === view.comment.id) {
+                  <form [formGroup]="editor" (ngSubmit)="saveEdit(view)" class="edit-form">
+                    <label class="sr-only" [attr.for]="'edit-comment-' + view.comment.id"
+                      >Edit comment</label
+                    >
+                    <textarea
+                      [id]="'edit-comment-' + view.comment.id"
+                      class="textarea"
+                      formControlName="body"
+                      [maxlength]="maxLength"
+                      rows="3"
+                    ></textarea>
+                    <div class="row">
+                      <button
+                        type="submit"
+                        class="btn btn-sm btn-primary"
+                        [disabled]="editor.invalid || busyCommentId() === view.comment.id"
+                      >
+                        Save
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm"
+                        (click)="cancelEdit()"
+                        [disabled]="busyCommentId() === view.comment.id"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                } @else {
+                  <p class="comment-text">{{ view.comment.body }}</p>
+
+                  @if (view.own) {
+                    <div class="row comment-actions">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-ghost"
+                        (click)="startEdit(view)"
+                        [disabled]="busyCommentId() !== null"
+                      >
+                        Edit comment
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-ghost danger"
+                        (click)="requestDelete(view)"
+                        [disabled]="busyCommentId() !== null"
+                      >
+                        Delete comment
+                      </button>
+                    </div>
+                  }
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      }
+
+      @if (canComment()) {
+        <form [formGroup]="composer" (ngSubmit)="submit()" class="composer">
+          <div class="field">
+            <label for="new-comment">Add a comment</label>
+            <textarea
+              id="new-comment"
+              class="textarea"
+              formControlName="body"
+              rows="3"
+              [maxlength]="maxLength"
+              placeholder="Share an update on this issue"
+              aria-describedby="new-comment-hint"
+            ></textarea>
+            <p id="new-comment-hint" class="field-hint">
+              {{ composer.controls.body.value.length }} / {{ maxLength }} characters
+            </p>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="composer.invalid || submitting()"
+          >
+            @if (submitting()) {
+              <span class="spinner" aria-hidden="true"></span>
+            }
+            {{ submitting() ? 'Posting…' : 'Post comment' }}
+          </button>
+        </form>
+      } @else {
+        <p class="muted text-sm">
+          Only the issue assignee and the project owner can comment on this issue.
+        </p>
+      }
+    }
+  </div>
+</section>
+
+@if (pendingDelete(); as target) {
+  <app-confirm-dialog
+    title="Delete this comment?"
+    message="The comment will be removed permanently. This cannot be undone."
+    [detail]="target.comment.body"
+    [busy]="busyCommentId() !== null"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+}
